@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>For My Soulmate ❤️</title>
+<style>
+body{margin:0;background:#000;color:#fff;font-family:Georgia,serif;overflow:hidden}
+.page{display:none;height:100vh;align-items:center;justify-content:center;flex-direction:column;padding:20px;box-sizing:border-box}
+.show{display:flex}
+.envelope{width:220px;height:140px;background:#6a0dad;position:relative;border-radius:6px}
+.envelope:before{content:"";position:absolute;left:0;right:0;top:0;margin:auto;width:0;height:0;border-left:110px solid transparent;border-right:110px solid transparent;border-top:70px solid #8a2be2}
+.heart{width:70px;height:70px;background:#d00;transform:rotate(-45deg);cursor:pointer;animation:beat 1s infinite;position:absolute;top:35px;left:75px}
+.heart:before,.heart:after{content:"";width:70px;height:70px;background:#d00;border-radius:50%;position:absolute}
+.heart:before{top:-35px}.heart:after{left:35px}
+@keyframes beat{0%,100%{transform:rotate(-45deg) scale(1)}50%{transform:rotate(-45deg) scale(1.15)}}
+#letter{max-width:700px;background:#faf3d1;color:#222;padding:25px;border-radius:10px;box-shadow:0 0 25px purple;opacity:0;transform:translateY(30px);transition:1.5s}
+#letter.showLetter{opacity:1;transform:translateY(0)}
+button{padding:14px 28px;background:#7b2cff;color:#fff;border:none;border-radius:30px;font-size:18px;cursor:pointer}
+.confetti{position:fixed;width:8px;height:16px;top:-20px;animation:fall 3s linear forwards}
+@keyframes fall{to{transform:translateY(120vh) rotate(720deg)}}
+.card{background:#111;border:2px solid #7b2cff;border-radius:12px;padding:25px;max-width:420px;width:90%;text-align:left}
+h1,h2{text-align:center}
+</style>
+</head>
+<body>
+<div id="p1" class="page show">
+<h1>For My Soulmate</h1>
+<div class="envelope"><div class="heart" onclick="openLetter()"></div></div>
+<p>Tap the heart ❤️</p>
+</div>
+
+<div id="p2" class="page">
+<div id="letter">
+<h2>To My Soulmate,</h2>
+<p>It is impossible to manufacture or imitate love and for you my darling I've fallen into a deep spell that has no imitation nor make belief.</p>
+<p>For your continued support and love you have please find below a special treat, not slugs to eat, but a treat.</p>
+<p>Kind Regards,<br><b>Alexander</b><br>Future Husband</p>
+<div style="text-align:center"><button onclick="showEvent()">Claim</button></div>
+</div>
+</div>
+
+<div id="p3" class="page">
+<div class="card">
+<h2>Harry Potter: A Forbidden Forest Experience</h2>
+<p><b>Date:</b> 10th July 2026</p>
+<p><b>Time:</b> 7:45pm</p>
+<p><b>Location:</b> Jorgensen Park</p>
+<p><b>Notes:</b><br>Dinner to be selected before and thank you for everything Tash &lt;3.</p>
+</div>
+</div>
+
+<script>
+function confetti(){
+ for(let i=0;i<120;i++){
+ let c=document.createElement('div');
+ c.className='confetti';
+ c.style.left=Math.random()*100+'vw';
+ c.style.background=Math.random()>0.5?'red':'#a020f0';
+ c.style.animationDuration=(2+Math.random()*2)+'s';
+ document.body.appendChild(c);
+ setTimeout(()=>c.remove(),4000);
+ }
+}
+function openLetter(){
+ document.getElementById('p1').classList.remove('show');
+ document.getElementById('p2').classList.add('show');
+ confetti();
+ setTimeout(()=>document.getElementById('letter').classList.add('showLetter'),300);
+}
+function showEvent(){
+ document.getElementById('p2').classList.remove('show');
+ document.getElementById('p3').classList.add('show');
+}
+</script>
+</body>
+</html>
